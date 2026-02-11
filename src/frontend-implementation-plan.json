@@ -1,0 +1,356 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Unified MVP AI assistant studio (procedural media, local analysis, recommendations)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Single-page app with tabbed navigation unifying Image, Video, Analyze, Personality, Q&A, and Recommendations with shared states/validation.",
+      "acceptanceCriteria": [
+        "The app has clear navigation (tabs/sections) for: Generate Image, Generate Video, Analyze, Personality, Ask (Q&A), Recommendations.",
+        "All sections are accessible within one website without leaving the app (except when clicking outbound platform links).",
+        "Each section has basic empty/loading/error states and input validation messages in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page shell with tab/section navigation, shared layout (header + overview/hero area), and wire each required section component (Image, Video, Analyze, Personality, Ask, Recommendations). Use shadcn-ui components (e.g., Tabs, Card, Button, Input, Textarea, Alert) to provide consistent navigation and UI states; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/app/Header.tsx",
+          "operation": "create",
+          "description": "Create a header that includes the app logo, title, high-level limitations notice, and authentication controls (login/logout + profile name). Use shadcn-ui components for buttons/menus; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/app/SectionState.tsx",
+          "operation": "create",
+          "description": "Create small reusable UI helpers for empty/loading/error states (e.g., skeleton, inline alert, validation message) used across sections. Use shadcn-ui components for alerts/skeletons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the new App.tsx SPA shell and that global providers remain intact (React Query + InternetIdentityProvider)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Deterministic on-device procedural prompt-to-image generator with preview and PNG download.",
+      "acceptanceCriteria": [
+        "User can enter a prompt, click Generate, and receive an image preview within the app.",
+        "Generated images are deterministic for the same prompt (so users can reproduce results).",
+        "User can download the generated image (e.g., PNG).",
+        "The app clearly labels this as an on-device/procedural generator (not a cloud AI model)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/generate-image/GenerateImageSection.tsx",
+          "operation": "create",
+          "description": "Implement the Generate Image section UI (prompt input, generate button, preview area, download button, and disclaimer). Use shadcn-ui form controls/cards/alerts; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/generate-image/proceduralImage.ts",
+          "operation": "create",
+          "description": "Implement deterministic procedural image generation from a prompt (seeded hash/PRNG + Canvas drawing) returning a data URL/Blob for preview and download."
+        },
+        {
+          "path": "frontend/src/features/generate-image/download.ts",
+          "operation": "create",
+          "description": "Add small helper to download the generated PNG Blob with a prompt-derived filename and basic validation (e.g., prompt required)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the GenerateImageSection into the SPA navigation so it is reachable via the required tab/section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Deterministic on-device procedural prompt-to-video generator with in-app preview and download.",
+      "acceptanceCriteria": [
+        "User can enter a prompt, click Generate, and receive a short video preview (e.g., WebM) within the app.",
+        "Generated videos are deterministic for the same prompt (same animation parameters).",
+        "User can download the generated video file.",
+        "The app clearly labels this as an on-device/procedural generator (not a cloud AI model)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/generate-video/GenerateVideoSection.tsx",
+          "operation": "create",
+          "description": "Implement the Generate Video section UI (prompt input, generate button, video preview element, download button, and disclaimer). Use shadcn-ui components for layout/forms/alerts; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/generate-video/proceduralVideo.ts",
+          "operation": "create",
+          "description": "Implement deterministic procedural animation derived from a prompt using a seeded PRNG to drive animation parameters, render frames to Canvas, and record a short WebM via MediaRecorder/captureStream with fixed duration/fps."
+        },
+        {
+          "path": "frontend/src/features/generate-video/download.ts",
+          "operation": "create",
+          "description": "Add helper to download the generated WebM Blob and surface basic error handling (e.g., MediaRecorder unsupported)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the GenerateVideoSection into the SPA navigation so it is reachable via the required tab/section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Text + image analysis UI with non-biometric disclaimers and history list (persisted via existing backend interface).",
+      "acceptanceCriteria": [
+        "User can analyze a text message and see: summary, sentiment label, and extracted keywords/topics.",
+        "User can upload an image and receive: file info (type/size/dimensions) plus a text-based “notes” field generated from user-provided description questions in the UI.",
+        "Analysis results are saved and visible in a history list.",
+        "UI includes a clear disclaimer that the app does not perform face recognition or identify real individuals from photos."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/analyze/AnalyzeSection.tsx",
+          "operation": "create",
+          "description": "Create the Analyze section with two panels: (1) text analysis form + results, (2) image upload form + metadata display + user questions to generate notes. Include clear non-biometric disclaimer. Use shadcn-ui components for forms/cards/alerts/tabs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/analyze/textAnalysis.ts",
+          "operation": "create",
+          "description": "Implement local heuristic text analysis (summary extraction, simple sentiment labeling, keyword/topic extraction) without external AI/LLM calls."
+        },
+        {
+          "path": "frontend/src/features/analyze/imageIntrospection.ts",
+          "operation": "create",
+          "description": "Implement image inspection helpers to compute file type/size and dimensions (via Image decode) and generate a text 'notes' output based on user-provided questions (templated, non-identifying)."
+        },
+        {
+          "path": "frontend/src/features/analyze/useAnalysisHistory.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load and refresh analysis-related history using the available backend interface (messages + uploaded image metadata). Use useActor + identity to scope requests to the current user."
+        },
+        {
+          "path": "frontend/src/components/app/AuthGate.tsx",
+          "operation": "create",
+          "description": "Add an authentication gate wrapper that allows viewing procedural generators publicly but requires login before showing/persisting personal history and backend-backed analysis actions (per the authorization component expectations). Use shadcn-ui components for messaging/buttons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AnalyzeSection into the SPA navigation and wrap backend-backed history/actions with AuthGate so guests see guidance to log in instead of personal data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Personality insights flow (Big Five-style, non-medical) from user text and optional questionnaire, with saved/revisitable results via backend interface.",
+      "acceptanceCriteria": [
+        "User can paste text (or answer a short questionnaire) and receive a personality insights report with trait scores and brief explanations.",
+        "The UI includes a disclaimer that this is for entertainment/informational purposes and not psychological/medical advice.",
+        "Results are saved and can be revisited from history."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/personality/PersonalitySection.tsx",
+          "operation": "create",
+          "description": "Implement the Personality section UI: text input + optional self-report questions, generate report view with trait bars/scores and explanations, plus history/revisit area. Include non-medical disclaimer. Use shadcn-ui components for forms/cards/progress/alerts; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/personality/personalityModel.ts",
+          "operation": "create",
+          "description": "Implement a local heuristic personality estimator (Big Five-style) that outputs stable trait scores and a short summary from provided text and questionnaire responses (no external AI/LLM)."
+        },
+        {
+          "path": "frontend/src/features/personality/usePersonalityProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load/save the current user's personality profile via the existing backend interface, with optimistic UI and error handling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PersonalitySection into the SPA navigation and gate persistence/history behind AuthGate."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "General Q&A chat UI answered from built-in help + user’s saved items, with limitations messaging and persisted conversation history via backend interface.",
+      "acceptanceCriteria": [
+        "User can ask a question and receive a response generated from app-provided knowledge (e.g., help content + user’s stored items) with citations/links to the referenced stored items when applicable.",
+        "If the question cannot be answered from available data, the assistant replies with a limitation message and suggests what information the user can provide to improve the answer.",
+        "Conversation history is persisted via the backend and reloads on refresh."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/ask/AskSection.tsx",
+          "operation": "create",
+          "description": "Create a chat-style Ask section UI (question input, answer display, history list, citation chips/links). Use shadcn-ui components for chat bubbles/cards/badges/alerts; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/ask/knowledgeBase.ts",
+          "operation": "create",
+          "description": "Define built-in on-device knowledge resources (FAQ/help + app capability descriptions + safety/limitation statements) used by the local answerer."
+        },
+        {
+          "path": "frontend/src/features/ask/localAnswerer.ts",
+          "operation": "create",
+          "description": "Implement a local retrieval/answering routine that searches built-in help plus the user's stored items (analysis messages, personality summary, image notes metadata) and produces an answer with citations when matches exist; otherwise returns a limitation response with suggested next steps."
+        },
+        {
+          "path": "frontend/src/features/ask/useAssistantHistory.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load/save assistant Q&A history via the existing backend interface; ensure history reloads on refresh for authenticated users."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AskSection into the SPA navigation and gate backend history access behind AuthGate to avoid showing personal data to guests."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Movie/song/reels recommendations UI with local search/filters and one-click outbound 'open on platform' search links (no API keys).",
+      "acceptanceCriteria": [
+        "User can request recommendations by category (movies/songs/reels) and optionally choose mood/genre.",
+        "The app shows a list of recommended items with title and brief description.",
+        "Each item includes at least one outbound link button that opens the chosen platform in a new tab using a query/search URL built from the item title.",
+        "No platform-specific API keys are required to use the feature."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/recommendations/RecommendationsSection.tsx",
+          "operation": "create",
+          "description": "Implement Recommendations section UI: category selector, mood/genre filters, search, and result cards with 'Open on platform' buttons that open a new tab. Use shadcn-ui components for selects/inputs/cards/buttons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/recommendations/recommender.ts",
+          "operation": "create",
+          "description": "Implement a local recommendation generator (small curated dataset + simple scoring by category/mood/genre/search terms) that produces title + short description without external services."
+        },
+        {
+          "path": "frontend/src/features/recommendations/platformLinks.ts",
+          "operation": "create",
+          "description": "Implement platform search URL builders for YouTube, Spotify, Apple Music, Netflix, TikTok, and Instagram using the item title as query; ensure links open in a new tab."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire RecommendationsSection into the SPA navigation so it is reachable via the required tab/section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add clear MVP expectation-setting copy and feature-specific disclaimers across the app (no external AI, no superiority claims).",
+      "acceptanceCriteria": [
+        "Landing/header area includes a concise limitations notice in English.",
+        "Each relevant section (Generate/Analyze/Personality/Ask) includes a short inline disclaimer appropriate to the feature.",
+        "No marketing copy claims superiority over named third-party assistants."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/disclaimers.ts",
+          "operation": "create",
+          "description": "Centralize English disclaimer strings for header/overview and for each feature section (procedural generation, non-biometric analysis, non-medical personality insights, no external LLM for Q&A)."
+        },
+        {
+          "path": "frontend/src/components/app/Header.tsx",
+          "operation": "modify",
+          "description": "Render a concise limitations notice in the header/overview area using the centralized disclaimer copy. Use shadcn-ui Alert component for prominence; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/generate-image/GenerateImageSection.tsx",
+          "operation": "modify",
+          "description": "Add inline disclaimer copy that clearly labels the image output as on-device/procedural (not cloud AI), in English."
+        },
+        {
+          "path": "frontend/src/features/generate-video/GenerateVideoSection.tsx",
+          "operation": "modify",
+          "description": "Add inline disclaimer copy that clearly labels the video output as on-device/procedural (not cloud AI), in English."
+        },
+        {
+          "path": "frontend/src/features/analyze/AnalyzeSection.tsx",
+          "operation": "modify",
+          "description": "Add the required non-biometric disclaimer (no face recognition / no identification of real individuals) and ensure all helper text is English."
+        },
+        {
+          "path": "frontend/src/features/personality/PersonalitySection.tsx",
+          "operation": "modify",
+          "description": "Add the non-medical/non-diagnostic disclaimer in English."
+        },
+        {
+          "path": "frontend/src/features/ask/AskSection.tsx",
+          "operation": "modify",
+          "description": "Add limitations copy explaining answers come from built-in resources + the user's saved items, with no external LLM."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Apply a coherent warm/neutral AI-studio dashboard theme (no blue/purple primary) via Tailwind tokens and composed UI components.",
+      "acceptanceCriteria": [
+        "A consistent theme is applied across pages/sections using Tailwind styling and existing UI components (without editing immutable component sources).",
+        "Primary/secondary colors are not blue/purple; contrast and readability are adequate.",
+        "Key UI elements (navigation, cards, buttons, inputs, alerts) follow the theme consistently."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global CSS variables used by Tailwind/shadcn tokens to set a warm neutral palette with a non-blue/non-purple primary accent (e.g., charcoal + sand + amber/green accents), plus base typography/spacing defaults."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme extensions only as needed to support the new palette/typography (while keeping the existing shadcn token-based color system intact)."
+        },
+        {
+          "path": "frontend/src/components/app/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a layout wrapper (max-width, background, section spacing, card grid rhythm) used by App to enforce consistent styling. Use shadcn-ui components where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adopt AppLayout and apply consistent themed styling to navigation, cards, buttons, inputs, and alerts without modifying immutable shadcn component sources."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add required generated static images (logo + hero) under public assets and render them in the UI (no backend serving).",
+      "acceptanceCriteria": [
+        "Generated image assets exist at frontend/public/assets/generated with the specified filenames.",
+        "The app displays the logo in the header and the hero illustration on the landing/overview area.",
+        "No backend endpoints are used to serve these static images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static asset: frontend/public/assets/generated/app-logo.dim_512x512.png (App logo mark, modern minimal, monochrome with accent, abstract 'spark' + 'lens' motif)."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-studio.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated static asset: frontend/public/assets/generated/hero-studio.dim_1600x900.png (Wide hero illustration, futuristic creative studio desk with abstract shapes, warm neutral palette, no text)."
+        },
+        {
+          "path": "frontend/src/components/app/Header.tsx",
+          "operation": "modify",
+          "description": "Render the logo image from frontend/public/assets/generated/app-logo.dim_512x512.png in the header. Use composed layout with shadcn-ui components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/app/HeroOverview.tsx",
+          "operation": "create",
+          "description": "Create an overview/landing area component that renders the hero illustration from frontend/public/assets/generated/hero-studio.dim_1600x900.png along with concise app description and limitations notice. Use shadcn-ui components for layout/typography; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire HeroOverview into the top/overview area of the single-page experience so it is visible without creating a separate route."
+        }
+      ]
+    }
+  ]
+}

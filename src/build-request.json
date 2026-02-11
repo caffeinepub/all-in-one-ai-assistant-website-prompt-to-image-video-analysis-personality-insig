@@ -1,0 +1,237 @@
+{
+  "kind": "build_request",
+  "title": "All-in-one AI assistant website: prompt-to-image/video, analysis, personality insights, Q&A, and media recommendations",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page web app experience that unifies: (1) prompt-to-image generation, (2) prompt-to-video generation, (3) analysis of user messages and uploaded photos, (4) personality insights, (5) general Q&A, and (6) recommendations for movies, songs, and short-form videos with one-click “open on platform” links.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Please create an AI Web server Which Converts an prompt into image, Videos and analyzing any message , photos  anrecognize personality of the individual having ability to answer any questions , giving suggestion for movies , songs and reels to open it in any platform in a single website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app has clear navigation (tabs/sections) for: Generate Image, Generate Video, Analyze, Personality, Ask (Q&A), Recommendations.",
+        "All sections are accessible within one website without leaving the app (except when clicking outbound platform links).",
+        "Each section has basic empty/loading/error states and input validation messages in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a backend Motoko API (single-actor) that stores user sessions (anonymous or authenticated), conversation history, analysis requests, and generated artifact metadata (image/video outputs) so the UI can persist and reload prior activity.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "single website",
+          "analyzing any message , photos",
+          "answer any questions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes stable methods to: create/list conversation threads; append messages; store analysis results; store generation job metadata; list recent items for the current user/session.",
+        "Data persists across page refreshes and can be reloaded into the UI.",
+        "All backend methods return typed results with explicit error variants (e.g., notAuthorized, invalidInput, notFound)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Prompt-to-image: provide a working MVP that converts a text prompt into an image output without relying on external AI services (e.g., deterministic procedural image generation derived from the prompt) and allows downloading the image.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Converts an prompt into image"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter a prompt, click Generate, and receive an image preview within the app.",
+        "Generated images are deterministic for the same prompt (so users can reproduce results).",
+        "User can download the generated image (e.g., PNG).",
+        "The app clearly labels this as an on-device/procedural generator (not a cloud AI model)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Prompt-to-video: provide a working MVP that converts a text prompt into a short video output without relying on external AI services (e.g., deterministic procedural animation derived from the prompt), with in-app preview and download.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Converts an prompt into ... Videos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter a prompt, click Generate, and receive a short video preview (e.g., WebM) within the app.",
+        "Generated videos are deterministic for the same prompt (same animation parameters).",
+        "User can download the generated video file.",
+        "The app clearly labels this as an on-device/procedural generator (not a cloud AI model)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Message and photo analysis: add a UI to submit text and upload images; implement analysis features that do not claim biometric identification (e.g., summarization of text, sentiment/keywords for text; basic image metadata + user-provided description prompts for images). Store results in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "analyzing any message , photos"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can analyze a text message and see: summary, sentiment label, and extracted keywords/topics.",
+        "User can upload an image and receive: file info (type/size/dimensions) plus a text-based “notes” field generated from user-provided description questions in the UI.",
+        "Analysis results are saved and visible in a history list.",
+        "UI includes a clear disclaimer that the app does not perform face recognition or identify real individuals from photos."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Personality insights: implement a personality insights flow based on user-provided text (and optional self-report questions), producing a non-medical, non-diagnostic personality summary (e.g., Big Five-style trait estimates) and store it in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "anrecognize personality of the individual"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can paste text (or answer a short questionnaire) and receive a personality insights report with trait scores and brief explanations.",
+        "The UI includes a disclaimer that this is for entertainment/informational purposes and not psychological/medical advice.",
+        "Results are saved and can be revisited from history."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "General Q&A: implement a basic assistant chat UI that can answer questions using on-canister knowledge resources provided by the app (e.g., built-in FAQ/help + user’s saved notes/history), and clearly communicates limitations (no external LLM).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "having ability to answer any questions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can ask a question and receive a response generated from app-provided knowledge (e.g., help content + user’s stored items) with citations/links to the referenced stored items when applicable.",
+        "If the question cannot be answered from available data, the assistant replies with a limitation message and suggests what information the user can provide to improve the answer.",
+        "Conversation history is persisted via the backend and reloads on refresh."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Recommendations: implement movie, song, and short-video (“reels”) recommendation UI with search and filters, and provide “Open on platform” links that open the relevant platform search/results page for the selected item (e.g., YouTube, Spotify, Apple Music, Netflix, TikTok, Instagram).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "giving suggestion for movies , songs and reels to open it in any platform"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can request recommendations by category (movies/songs/reels) and optionally choose mood/genre.",
+        "The app shows a list of recommended items with title and brief description.",
+        "Each item includes at least one outbound link button that opens the chosen platform in a new tab using a query/search URL built from the item title.",
+        "No platform-specific API keys are required to use the feature."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add clear product copy across the app that sets correct expectations: the site is an MVP assistant with procedural media generation and local/heuristic analysis; it is not comparable to or “more powerful than” Gemini/ChatGPT, and it does not use external AI providers.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make it 10x more powerful than gemini and chatgpt"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing/header area includes a concise limitations notice in English.",
+        "Each relevant section (Generate/Analyze/Personality/Ask) includes a short inline disclaimer appropriate to the feature.",
+        "No marketing copy claims superiority over named third-party assistants."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Define and apply a coherent visual theme for the app (colors, typography, spacing, component styling) with a distinct style appropriate for an AI/media studio dashboard. Avoid blue/purple as primary colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is applied across pages/sections using Tailwind styling and existing UI components (without editing immutable component sources).",
+        "Primary/secondary colors are not blue/purple; contrast and readability are adequate.",
+        "Key UI elements (navigation, cards, buttons, inputs, alerts) follow the theme consistently."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create and include required static images (logo and hero illustration) as generated assets and render them in the UI (store under frontend/public/assets/generated; do not serve via backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated image assets exist at frontend/public/assets/generated with the specified filenames.",
+        "The app displays the logo in the header and the hero illustration on the landing/overview area.",
+        "No backend endpoints are used to serve these static images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not edit files under frontend/src/components/ui or other immutablePaths; compose them instead.",
+    "Do not integrate external AI/LLM services or third-party model APIs.",
+    "Do not implement biometric identification or face recognition from user photos.",
+    "Use English for all user-facing UI text and disclaimers."
+  ],
+  "nonGoals": [
+    "Building an assistant that is '10x more powerful than Gemini/ChatGPT' or claiming parity with external LLMs.",
+    "True text-to-image or text-to-video generation via large AI models hosted externally.",
+    "Cross-platform authentication or importing user data from TikTok/Instagram/Spotify/Netflix via their APIs.",
+    "Real-time chat/WebSockets or push notifications."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App logo mark, modern minimal, monochrome with accent, abstract 'spark' + 'lens' motif (app-logo.dim_512x512.png)",
+      "Wide hero illustration, futuristic creative studio desk with abstract shapes, warm neutral palette, no text (hero-studio.dim_1600x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for user-facing text"
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

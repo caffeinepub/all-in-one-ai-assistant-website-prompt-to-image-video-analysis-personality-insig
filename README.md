@@ -1,2 +1,3 @@
-# all-in-one-ai-assistant-website-prompt-to-image-video-analysis-personality-insig
-Exported from Caffeine project: Add direct media search that opens movies or songs by name
+## All-in-one AI assistant website: prompt-to-image/video, analysis, personality insights, Q&amp;A, and media recommendations
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

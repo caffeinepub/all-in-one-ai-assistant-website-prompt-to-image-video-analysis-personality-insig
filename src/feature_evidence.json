@@ -1,0 +1,227 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-web-app-experience-that-unifies-1-prompt-to-image-generation-2-prompt-to-video-generation-3-analysis-of-user-messages-and-uploaded-photos-4-personality-insights-5-general-q-a-and-6-recommendations-for-movies-songs-and-short-form-videos-with-one-click-open-on-platform-links",
+      "featureTitle": "Create a single-page web app experience that unifies: (1) prompt-to-image generation, (2) prompt-to-video generation, (3) analysis of user messages and uploaded photos, (4) personality insights, (5) general Q&A, and (6) recommendations for movies, songs, and short-form videos with one-click “open on platform” links.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/app/Header.tsx",
+        "frontend/src/components/app/SectionState.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-prompt-to-image-provide-a-working-mvp-that-converts-a-text-prompt-into-an-image-output-without-relying-on-external-ai-services-e-g-deterministic-procedural-image-generation-derived-from-the-prompt-and-allows-downloading-the-image",
+      "featureTitle": "Prompt-to-image: provide a working MVP that converts a text prompt into an image output without relying on external AI services (e.g., deterministic procedural image generation derived from the prompt) and allows downloading the image.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/generate-image/GenerateImageSection.tsx",
+        "frontend/src/features/generate-image/download.ts",
+        "frontend/src/features/generate-image/proceduralImage.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-prompt-to-video-provide-a-working-mvp-that-converts-a-text-prompt-into-a-short-video-output-without-relying-on-external-ai-services-e-g-deterministic-procedural-animation-derived-from-the-prompt-with-in-app-preview-and-download",
+      "featureTitle": "Prompt-to-video: provide a working MVP that converts a text prompt into a short video output without relying on external AI services (e.g., deterministic procedural animation derived from the prompt), with in-app preview and download.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/generate-video/GenerateVideoSection.tsx",
+        "frontend/src/features/generate-video/download.ts",
+        "frontend/src/features/generate-video/proceduralVideo.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-message-and-photo-analysis-add-a-ui-to-submit-text-and-upload-images-implement-analysis-features-that-do-not-claim-biometric-identification-e-g-summarization-of-text-sentiment-keywords-for-text-basic-image-metadata-user-provided-description-prompts-for-images-store-results-in-the-backend",
+      "featureTitle": "Message and photo analysis: add a UI to submit text and upload images; implement analysis features that do not claim biometric identification (e.g., summarization of text, sentiment/keywords for text; basic image metadata + user-provided description prompts for images). Store results in the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/app/AuthGate.tsx",
+        "frontend/src/features/analyze/AnalyzeSection.tsx",
+        "frontend/src/features/analyze/imageIntrospection.ts",
+        "frontend/src/features/analyze/textAnalysis.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-personality-insights-implement-a-personality-insights-flow-based-on-user-provided-text-and-optional-self-report-questions-producing-a-non-medical-non-diagnostic-personality-summary-e-g-big-five-style-trait-estimates-and-store-it-in-the-backend",
+      "featureTitle": "Personality insights: implement a personality insights flow based on user-provided text (and optional self-report questions), producing a non-medical, non-diagnostic personality summary (e.g., Big Five-style trait estimates) and store it in the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/personality/PersonalitySection.tsx",
+        "frontend/src/features/personality/personalityModel.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-general-q-a-implement-a-basic-assistant-chat-ui-that-can-answer-questions-using-on-canister-knowledge-resources-provided-by-the-app-e-g-built-in-faq-help-user-s-saved-notes-history-and-clearly-communicates-limitations-no-external-llm",
+      "featureTitle": "General Q&A: implement a basic assistant chat UI that can answer questions using on-canister knowledge resources provided by the app (e.g., built-in FAQ/help + user’s saved notes/history), and clearly communicates limitations (no external LLM).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/ask/AskSection.tsx",
+        "frontend/src/features/ask/knowledgeBase.ts",
+        "frontend/src/features/ask/localAnswerer.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-recommendations-implement-movie-song-and-short-video-reels-recommendation-ui-with-search-and-filters-and-provide-open-on-platform-links-that-open-the-relevant-platform-search-results-page-for-the-selected-item-e-g-youtube-spotify-apple-music-netflix-tiktok-instagram",
+      "featureTitle": "Recommendations: implement movie, song, and short-video (“reels”) recommendation UI with search and filters, and provide “Open on platform” links that open the relevant platform search/results page for the selected item (e.g., YouTube, Spotify, Apple Music, Netflix, TikTok, Instagram).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/recommendations/RecommendationsSection.tsx",
+        "frontend/src/features/recommendations/platformLinks.ts",
+        "frontend/src/features/recommendations/recommender.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-clear-product-copy-across-the-app-that-sets-correct-expectations-the-site-is-an-mvp-assistant-with-procedural-media-generation-and-local-heuristic-analysis-it-is-not-comparable-to-or-more-powerful-than-gemini-chatgpt-and-it-does-not-use-external-ai-providers",
+      "featureTitle": "Add clear product copy across the app that sets correct expectations: the site is an MVP assistant with procedural media generation and local/heuristic analysis; it is not comparable to or “more powerful than” Gemini/ChatGPT, and it does not use external AI providers.",
+      "files": [
+        "frontend/src/components/app/Header.tsx",
+        "frontend/src/content/disclaimers.ts",
+        "frontend/src/features/analyze/AnalyzeSection.tsx",
+        "frontend/src/features/ask/AskSection.tsx",
+        "frontend/src/features/generate-image/GenerateImageSection.tsx",
+        "frontend/src/features/generate-video/GenerateVideoSection.tsx",
+        "frontend/src/features/personality/PersonalitySection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-visual-theme-for-the-app-colors-typography-spacing-component-styling-with-a-distinct-style-appropriate-for-an-ai-media-studio-dashboard-avoid-blue-purple-as-primary-colors",
+      "featureTitle": "Define and apply a coherent visual theme for the app (colors, typography, spacing, component styling) with a distinct style appropriate for an AI/media studio dashboard. Avoid blue/purple as primary colors.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/app/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-and-include-required-static-images-logo-and-hero-illustration-as-generated-assets-and-render-them-in-the-ui-store-under-frontend-public-assets-generated-do-not-serve-via-backend",
+      "featureTitle": "Create and include required static images (logo and hero illustration) as generated assets and render them in the UI (store under frontend/public/assets/generated; do not serve via backend).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/app/Header.tsx",
+        "frontend/src/components/app/HeroOverview.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

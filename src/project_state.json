@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a single AI-powered web server/website that supports multimodal generation and analysis: prompt-to-image and prompt-to-video creation, message and photo analysis, personality recognition, general Q&A, and cross-platform recommendations (movies, songs, reels) with the ability to open content on any platform.",
+  "architectural_notes": [
+    "Multimodal AI web application combining generation (image/video) + analysis (text/photo) + recommendations in a single website."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo mark, modern minimal, monochrome with accent, abstract 'spark' + 'lens' motif (app-logo.dim_512x512.png)\n- Wide hero illustration, futuristic creative studio desk with abstract shapes, warm neutral palette, no text (hero-studio.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-web-app-experience-that-unifies-1-prompt-to-image-generation-2-prompt-to-video-generation-3-analysis-of-user-messages-and-uploaded-photos-4-personality-insights-5-general-q-a-and-6-recommendations-for-movies-songs-and-short-form-videos-with-one-click-open-on-platform-links",
+      "title": "Create a single-page web app experience that unifies: (1) prompt-to-image generation, (2) prompt-to-video generation, (3) analysis of user messages and uploaded photos, (4) personality insights, (5) general Q&A, and (6) recommendations for movies, songs, and short-form videos with one-click “open on platform” links.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-prompt-to-image-provide-a-working-mvp-that-converts-a-text-prompt-into-an-image-output-without-relying-on-external-ai-services-e-g-deterministic-procedural-image-generation-derived-from-the-prompt-and-allows-downloading-the-image",
+      "title": "Prompt-to-image: provide a working MVP that converts a text prompt into an image output without relying on external AI services (e.g., deterministic procedural image generation derived from the prompt) and allows downloading the image.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-prompt-to-video-provide-a-working-mvp-that-converts-a-text-prompt-into-a-short-video-output-without-relying-on-external-ai-services-e-g-deterministic-procedural-animation-derived-from-the-prompt-with-in-app-preview-and-download",
+      "title": "Prompt-to-video: provide a working MVP that converts a text prompt into a short video output without relying on external AI services (e.g., deterministic procedural animation derived from the prompt), with in-app preview and download.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-message-and-photo-analysis-add-a-ui-to-submit-text-and-upload-images-implement-analysis-features-that-do-not-claim-biometric-identification-e-g-summarization-of-text-sentiment-keywords-for-text-basic-image-metadata-user-provided-description-prompts-for-images-store-results-in-the-backend",
+      "title": "Message and photo analysis: add a UI to submit text and upload images; implement analysis features that do not claim biometric identification (e.g., summarization of text, sentiment/keywords for text; basic image metadata + user-provided description prompts for images). Store results in the backend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-personality-insights-implement-a-personality-insights-flow-based-on-user-provided-text-and-optional-self-report-questions-producing-a-non-medical-non-diagnostic-personality-summary-e-g-big-five-style-trait-estimates-and-store-it-in-the-backend",
+      "title": "Personality insights: implement a personality insights flow based on user-provided text (and optional self-report questions), producing a non-medical, non-diagnostic personality summary (e.g., Big Five-style trait estimates) and store it in the backend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-general-q-a-implement-a-basic-assistant-chat-ui-that-can-answer-questions-using-on-canister-knowledge-resources-provided-by-the-app-e-g-built-in-faq-help-user-s-saved-notes-history-and-clearly-communicates-limitations-no-external-llm",
+      "title": "General Q&A: implement a basic assistant chat UI that can answer questions using on-canister knowledge resources provided by the app (e.g., built-in FAQ/help + user’s saved notes/history), and clearly communicates limitations (no external LLM).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-recommendations-implement-movie-song-and-short-video-reels-recommendation-ui-with-search-and-filters-and-provide-open-on-platform-links-that-open-the-relevant-platform-search-results-page-for-the-selected-item-e-g-youtube-spotify-apple-music-netflix-tiktok-instagram",
+      "title": "Recommendations: implement movie, song, and short-video (“reels”) recommendation UI with search and filters, and provide “Open on platform” links that open the relevant platform search/results page for the selected item (e.g., YouTube, Spotify, Apple Music, Netflix, TikTok, Instagram).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-product-copy-across-the-app-that-sets-correct-expectations-the-site-is-an-mvp-assistant-with-procedural-media-generation-and-local-heuristic-analysis-it-is-not-comparable-to-or-more-powerful-than-gemini-chatgpt-and-it-does-not-use-external-ai-providers",
+      "title": "Add clear product copy across the app that sets correct expectations: the site is an MVP assistant with procedural media generation and local/heuristic analysis; it is not comparable to or “more powerful than” Gemini/ChatGPT, and it does not use external AI providers.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-for-the-app-colors-typography-spacing-component-styling-with-a-distinct-style-appropriate-for-an-ai-media-studio-dashboard-avoid-blue-purple-as-primary-colors",
+      "title": "Define and apply a coherent visual theme for the app (colors, typography, spacing, component styling) with a distinct style appropriate for an AI/media studio dashboard. Avoid blue/purple as primary colors.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-include-required-static-images-logo-and-hero-illustration-as-generated-assets-and-render-them-in-the-ui-store-under-frontend-public-assets-generated-do-not-serve-via-backend",
+      "title": "Create and include required static images (logo and hero illustration) as generated assets and render them in the UI (store under frontend/public/assets/generated; do not serve via backend).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Web server + single-website UI for an all-in-one AI assistant",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Prompt-to-image generation feature",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Prompt-to-video generation feature",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Analyze text/messages and photos (multimodal understanding)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Personality recognition from user-provided data (e.g., text/photos)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "General-purpose Q&A / chatbot capability",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Recommendation system for movies, songs, and reels with cross-platform open/deep links",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Quality/performance goal: target higher capability than existing assistants (e.g., Gemini/ChatGPT)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement a backend Motoko API (single-actor) that stores user sessions (anonymous or authenticated), conversation history, analysis requests, and generated artifact metadata (image/video outputs) so the UI can persist and reload prior activity.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "All-in-one AI assistant website: prompt-to-image/video, analysis, personality insights, Q&A, and media recommendations",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
